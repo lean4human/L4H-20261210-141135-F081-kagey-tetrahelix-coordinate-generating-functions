@@ -24,6 +24,30 @@
           "value": "三个有理级数确定螺旋的全部缩放坐标，逐项除以已知缩放因子即可恢复各顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "The first index is zero. The scale changes from one at index three to three at index four, and the denominator constants are 1, 1 and −1.",
+        "correspondence": {
+          "conclusion": "Target.lean asserts all three exact rational formal power series equalities as a conjunction on the specified sequences.",
+          "correspondence": "Lean uses Fin 3 values 0, 1 and 2 for the three axes. PowerSeries.mk takes the rational coefficients and invOfUnit realizes the three denominator inverses.",
+          "definitions": "The ordered EXAMPLE vertices, face reflection, coordinate indexing and piecewise scaling determine the three sequences in the target.",
+          "hypotheses": "The three identities concern the single ordered tetrahelix, using the zero-based index and the scale stated in A400216.",
+          "reviewer": "site-review-9HnNJ9sgpdbIZtvD-mYiN1JCP3iD6w8ZONknMpJf1SY",
+          "scope": "The three separately cited coordinate conjectures form one conjunction for the same sequence of vertices. The archive’s orientation comparison explains that choice of seed.",
+          "source_statement": "The original OEIS A400216 FORMULA gives the x conjecture. The fixed archive transcribes the y and z conjectures from the cross-referenced entries A400217 and A400218."
+        },
+        "dependencies": "The frozen target imports Mathlib for rational recurrences and formal power series. The proposed solution cites the fixed TrureTuring declaration.",
+        "domains": "The vertex index is natural, the seed index is in Fin 4, the coordinate axis is in Fin 3, and each equality lies in PowerSeries ℚ.",
+        "evidence": {
+          "audit_sha256": "a1b92e2c5a487b205abc3170bf4fdf6226d563e3d087921afcb6286ab1796047",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa181c4563435af84dd3e000877ad90a99b443f5d29df16f67265610c18b2dc8"
+        },
+        "nonvacuity": "The seed and recurrence define an actual sequence on all natural indices. The nonzero denominator constants give units over the rational field.",
+        "preparer": "site-publication-06294596d38096afaf1a353b2398675f3b97d492",
+        "reviewer": "site-review-9HnNJ9sgpdbIZtvD-mYiN1JCP3iD6w8ZONknMpJf1SY",
+        "source_sha256": "d148a40f1d24571c6cdb257162bac0602c0949952916efa3997ee3ec80ff1cb9",
+        "target_digest": "9e6a12a53f64d470ed474e8919a08d431f9d449a93aeb8dccfec55fa8c4614cd"
+      },
       "source": {
         "authors": [
           "Peter Kagey"
@@ -34,7 +58,7 @@
         "revision": "06294596d38096afaf1a353b2398675f3b97d492",
         "sha256": "d148a40f1d24571c6cdb257162bac0602c0949952916efa3997ee3ec80ff1cb9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9e6a12a53f64d470ed474e8919a08d431f9d449a93aeb8dccfec55fa8c4614cd"
     }
   }

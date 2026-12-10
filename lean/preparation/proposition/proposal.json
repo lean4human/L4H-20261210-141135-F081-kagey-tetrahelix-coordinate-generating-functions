@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take the Boerdijk–Coxeter tetrahelix in the specified vertex order. For $i\\in\\{x,y,z\\}$, let $F_i(t)=\\sum_{n=0}^{\\infty}s_n v_{n,i}t^n$ be the ordinary generating series of the scaled $i$-coordinate. Prove the three identities in $\\mathbb{Q}[[t]]$.",
+      "id": "coordinate-series",
+      "lean_fragment": "private noncomputable def tetrahelixVertex (n : ℕ) : Fin 3 → ℚ :=\n  fun i => tetrahelixRecurrence.mkSol (fun j => tetrahelixInitial j i) n\n\nprivate def tetrahelixScale (n : ℕ) : ℚ :=\n  if n ≤ 3 then 1 else (3 : ℚ) ^ (n - 3)\n\nprivate noncomputable def tetrahelixScaled (n : ℕ) (i : Fin 3) : ℚ :=\n  tetrahelixScale n * tetrahelixVertex n i\n\n/-- The three coordinate series of the ordered helix in OEIS A400216–A400218. -/\ndef wishpool_target_prop : Prop :=\n  PowerSeries.mk (fun n => tetrahelixScaled n (0 : Fin 3)) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$v_0=(-1,-1,-1),\\quad v_1=(-1,1,1),\\quad v_2=(1,-1,1),\\quad v_3=(1,1,-1).$$",
+      "id": "ordered-initial-vertices",
+      "lean_fragment": "private def tetrahelixInitial : Fin 4 → Fin 3 → ℚ :=\n  fun j i =>\n    if j = 0 then -1\n    else if j = 1 then if i = 0 then -1 else 1\n    else if j = 2 then if i = 1 then -1 else 1\n    else if i = 2 then -1 else 1\n\nprivate noncomputable def tetrahelixVertex (n : ℕ) : Fin 3 → ℚ :=\n  fun i => tetrahelixRecurrence.mkSol (fun j => tetrahelixInitial j i) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 0$, obtain $v_{n+4}$ by reflecting $v_n$ across the face through $v_{n+1},v_{n+2},v_{n+3}$. For this chain of regular tetrahedra the recurrence is\n\n$$v_{n+4}=\\frac{2}{3}(v_{n+1}+v_{n+2}+v_{n+3})-v_n.$$",
+      "id": "face-reflection-recurrence",
+      "lean_fragment": "private def tetrahelixRecurrence : LinearRecurrence ℚ :=\n  ⟨4, ![(-1 : ℚ), 2 / 3, 2 / 3, 2 / 3]⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $v_{n,i}$ for the coordinate of $v_n$ along axis $i$. The scaling factors are\n\n$$s_n=\\begin{cases}1 & n\\le 3,\\\\ 3^{n-3} & n\\ge 4.\\end{cases}$$",
+      "id": "index-scaling",
+      "lean_fragment": "private def tetrahelixScale (n : ℕ) : ℚ :=\n  if n ≤ 3 then 1 else (3 : ℚ) ^ (n - 3)\n\nprivate noncomputable def tetrahelixScaled (n : ℕ) (i : Fin 3) : ℚ :=\n  tetrahelixScale n * tetrahelixVertex n i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F_x(t)=\\frac{54t^6-84t^5-66t^4+23t^3+9t^2+t-1}{(3t-1)^2(9t^2+4t+1)}.$$",
+      "id": "x-axis-identity",
+      "lean_fragment": "  PowerSeries.mk (fun n => tetrahelixScaled n (0 : Fin 3)) =\n    (54 * PowerSeries.X ^ 6 - 84 * PowerSeries.X ^ 5 -\n      66 * PowerSeries.X ^ 4 + 23 * PowerSeries.X ^ 3 +\n      9 * PowerSeries.X ^ 2 + PowerSeries.X - 1 : PowerSeries ℚ) *\n    PowerSeries.invOfUnit\n      ((3 * PowerSeries.X - 1) ^ 2 *\n        (9 * PowerSeries.X ^ 2 + 4 * PowerSeries.X + 1)) 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F_y(t)=\\frac{-54t^6+84t^5-90t^4+15t^3+3t^2+3t-1}{(3t-1)^2(9t^2+4t+1)}.$$",
+      "id": "y-axis-identity",
+      "lean_fragment": "  PowerSeries.mk (fun n => tetrahelixScaled n (1 : Fin 3)) =\n    (-54 * PowerSeries.X ^ 6 + 84 * PowerSeries.X ^ 5 -\n      90 * PowerSeries.X ^ 4 + 15 * PowerSeries.X ^ 3 +\n      3 * PowerSeries.X ^ 2 + 3 * PowerSeries.X - 1 : PowerSeries ℚ) *\n    PowerSeries.invOfUnit\n      ((3 * PowerSeries.X - 1) ^ 2 *\n        (9 * PowerSeries.X ^ 2 + 4 * PowerSeries.X + 1)) 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F_z(t)=\\frac{18t^5+26t^4-24t^3-5t^2+1}{27t^3+3t^2-t-1}.$$",
+      "id": "z-axis-identity",
+      "lean_fragment": "  PowerSeries.mk (fun n => tetrahelixScaled n (2 : Fin 3)) =\n    (18 * PowerSeries.X ^ 5 + 26 * PowerSeries.X ^ 4 -\n      24 * PowerSeries.X ^ 3 - 5 * PowerSeries.X ^ 2 + 1 : PowerSeries ℚ) *\n    PowerSeries.invOfUnit\n      (27 * PowerSeries.X ^ 3 + 3 * PowerSeries.X ^ 2 -\n        PowerSeries.X - 1) (-1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three denominators have constant terms $1,1,-1$, respectively.",
+      "id": "denominator-units",
+      "lean_fragment": "    PowerSeries.invOfUnit\n      ((3 * PowerSeries.X - 1) ^ 2 *\n        (9 * PowerSeries.X ^ 2 + 4 * PowerSeries.X + 1)) 1 ∧\n  PowerSeries.mk (fun n => tetrahelixScaled n (1 : Fin 3)) =\n    (-54 * PowerSeries.X ^ 6 + 84 * PowerSeries.X ^ 5 -\n      90 * PowerSeries.X ^ 4 + 15 * PowerSeries.X ^ 3 +\n      3 * PowerSeries.X ^ 2 + 3 * PowerSeries.X - 1 : PowerSeries ℚ) *\n    PowerSeries.invOfUnit\n      ((3 * PowerSeries.X - 1) ^ 2 *\n        (9 * PowerSeries.X ^ 2 + 4 * PowerSeries.X + 1)) 1 ∧\n  PowerSeries.mk (fun n => tetrahelixScaled n (2 : Fin 3)) =\n    (18 * PowerSeries.X ^ 5 + 26 * PowerSeries.X ^ 4 -\n      24 * PowerSeries.X ^ 3 - 5 * PowerSeries.X ^ 2 + 1 : PowerSeries ℚ) *\n    PowerSeries.invOfUnit\n      (27 * PowerSeries.X ^ 3 + 3 * PowerSeries.X ^ 2 -\n        PowerSeries.X - 1) (-1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-06294596d38096afaf1a353b2398675f3b97d492",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the ordered rational recurrence and expresses the three claims as a conjunction of formal series identities. The fixed TrureTuring declaration establishes all three identities and separately verifies the geometric construction.",
+      "credit": "Peter Kagey is credited with the three OEIS conjectures. A400216 gives the first formula and identifies the companion entries, whose formulas are transcribed in the fixed TrureTuring archive. TrureTuring’s fixed result supplies the formal proof.",
+      "motivation": "Three rational series capture all the scaled coordinates of the ordered Boerdijk–Coxeter tetrahelix. Dividing each coefficient by its known scale recovers the unscaled vertex.",
+      "statement": "Take the Boerdijk–Coxeter tetrahelix in the specified vertex order. For $i\\in\\{x,y,z\\}$, let $F_i(t)=\\sum_{n=0}^{\\infty}s_n v_{n,i}t^n$ be the ordinary generating series of the scaled $i$-coordinate. Prove the three identities in $\\mathbb{Q}[[t]]$.\n\n$$F_x(t)=\\frac{54t^6-84t^5-66t^4+23t^3+9t^2+t-1}{(3t-1)^2(9t^2+4t+1)}.$$\n\n$$F_y(t)=\\frac{-54t^6+84t^5-90t^4+15t^3+3t^2+3t-1}{(3t-1)^2(9t^2+4t+1)}.$$\n\n$$F_z(t)=\\frac{18t^5+26t^4-24t^3-5t^2+1}{27t^3+3t^2-t-1}.$$",
+      "title": "Kagey’s conjectured coordinate generating functions for the Boerdijk–Coxeter tetrahelix"
+    },
+    "zh": {
+      "contribution": "Lean 目标用有理数递推指定顶点顺序，并把三个猜想写作形式幂级数恒等式的合取。固定 TrureTuring 声明证明三式，并验证递推构造的几何性质。",
+      "credit": "三个 OEIS 猜想归于 Peter Kagey。A400216 给出首式并指向另外两个条目，后两式见固定 TrureTuring 档案的转录。TrureTuring 的固定声明给出形式化证明。",
+      "motivation": "三个有理生成级数确定给定顺序下四面体螺旋的全部缩放坐标。每项除以相应的已知缩放因子即可恢复原顶点。",
+      "statement": "按给定顶点顺序取 Boerdijk–Coxeter 四面体螺旋。对 $i\\in\\{x,y,z\\}$，令 $F_i(t)=\\sum_{n=0}^{\\infty}s_n v_{n,i}t^n$ 为缩放后第 $i$ 个坐标的普通生成级数。证明下列三个恒等式在 $\\mathbb{Q}[[t]]$ 中成立。\n\n$$F_x(t)=\\frac{54t^6-84t^5-66t^4+23t^3+9t^2+t-1}{(3t-1)^2(9t^2+4t+1)}.$$\n\n$$F_y(t)=\\frac{-54t^6+84t^5-90t^4+15t^3+3t^2+3t-1}{(3t-1)^2(9t^2+4t+1)}.$$\n\n$$F_z(t)=\\frac{18t^5+26t^4-24t^3-5t^2+1}{27t^3+3t^2-t-1}.$$",
+      "title": "Kagey 的 Boerdijk–Coxeter 四面体螺旋坐标生成函数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141135-F081-kagey-tetrahelix-coordinate-generating-functions",
+  "review_scope": {
+    "boundary_cases": "The first index is zero. The scale changes from one at index three to three at index four, and the denominator constants are 1, 1 and −1.",
+    "correspondence": {
+      "conclusion": "Target.lean asserts all three exact rational formal power series equalities as a conjunction on the specified sequences.",
+      "correspondence": "Lean uses Fin 3 values 0, 1 and 2 for the three axes. PowerSeries.mk takes the rational coefficients and invOfUnit realizes the three denominator inverses.",
+      "definitions": "The ordered EXAMPLE vertices, face reflection, coordinate indexing and piecewise scaling determine the three sequences in the target.",
+      "hypotheses": "The three identities concern the single ordered tetrahelix, using the zero-based index and the scale stated in A400216.",
+      "reviewer": "site-review-9HnNJ9sgpdbIZtvD-mYiN1JCP3iD6w8ZONknMpJf1SY",
+      "scope": "The three separately cited coordinate conjectures form one conjunction for the same sequence of vertices. The archive’s orientation comparison explains that choice of seed.",
+      "source_statement": "The original OEIS A400216 FORMULA gives the x conjecture. The fixed archive transcribes the y and z conjectures from the cross-referenced entries A400217 and A400218."
+    },
+    "dependencies": "The frozen target imports Mathlib for rational recurrences and formal power series. The proposed solution cites the fixed TrureTuring declaration.",
+    "domains": "The vertex index is natural, the seed index is in Fin 4, the coordinate axis is in Fin 3, and each equality lies in PowerSeries ℚ.",
+    "nonvacuity": "The seed and recurrence define an actual sequence on all natural indices. The nonzero denominator constants give units over the rational field.",
+    "preparer": "site-publication-06294596d38096afaf1a353b2398675f3b97d492",
+    "reviewer": "site-review-9HnNJ9sgpdbIZtvD-mYiN1JCP3iD6w8ZONknMpJf1SY",
+    "source_sha256": "d148a40f1d24571c6cdb257162bac0602c0949952916efa3997ee3ec80ff1cb9",
+    "target_digest": "9e6a12a53f64d470ed474e8919a08d431f9d449a93aeb8dccfec55fa8c4614cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Kagey"
+    ],
+    "locator": "OEIS A400216, A400217 and A400218, FORMULA, conjectured ordinary generating functions for the x-, y- and z-coordinates. A400216, OFFSET and COMMENTS give the indexing and scaling. EXAMPLE specifies the vertex order.",
+    "path": "README.md",
+    "prior_credit": "Peter Kagey proposed the three coordinate formulas in OEIS A400216–A400218. The cited TrureTuring declaration proves all three identities for the ordered tetrahelix.",
+    "revision": "06294596d38096afaf1a353b2398675f3b97d492",
+    "sha256": "d148a40f1d24571c6cdb257162bac0602c0949952916efa3997ee3ec80ff1cb9"
+  },
+  "source_digest": "d148a40f1d24571c6cdb257162bac0602c0949952916efa3997ee3ec80ff1cb9",
+  "sources": {
+    "README.md": {
+      "sha256": "d148a40f1d24571c6cdb257162bac0602c0949952916efa3997ee3ec80ff1cb9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.LinearRecurrence\nimport Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Tactic\n\nprivate def tetrahelixRecurrence : LinearRecurrence ℚ :=\n  ⟨4, ![(-1 : ℚ), 2 / 3, 2 / 3, 2 / 3]⟩\n\nprivate def tetrahelixInitial : Fin 4 → Fin 3 → ℚ :=\n  fun j i =>\n    if j = 0 then -1\n    else if j = 1 then if i = 0 then -1 else 1\n    else if j = 2 then if i = 1 then -1 else 1\n    else if i = 2 then -1 else 1\n\nprivate noncomputable def tetrahelixVertex (n : ℕ) : Fin 3 → ℚ :=\n  fun i => tetrahelixRecurrence.mkSol (fun j => tetrahelixInitial j i) n\n\nprivate def tetrahelixScale (n : ℕ) : ℚ :=\n  if n ≤ 3 then 1 else (3 : ℚ) ^ (n - 3)\n\nprivate noncomputable def tetrahelixScaled (n : ℕ) (i : Fin 3) : ℚ :=\n  tetrahelixScale n * tetrahelixVertex n i\n\n/-- The three coordinate series of the ordered helix in OEIS A400216–A400218. -/\ndef wishpool_target_prop : Prop :=\n  PowerSeries.mk (fun n => tetrahelixScaled n (0 : Fin 3)) =\n    (54 * PowerSeries.X ^ 6 - 84 * PowerSeries.X ^ 5 -\n      66 * PowerSeries.X ^ 4 + 23 * PowerSeries.X ^ 3 +\n      9 * PowerSeries.X ^ 2 + PowerSeries.X - 1 : PowerSeries ℚ) *\n    PowerSeries.invOfUnit\n      ((3 * PowerSeries.X - 1) ^ 2 *\n        (9 * PowerSeries.X ^ 2 + 4 * PowerSeries.X + 1)) 1 ∧\n  PowerSeries.mk (fun n => tetrahelixScaled n (1 : Fin 3)) =\n    (-54 * PowerSeries.X ^ 6 + 84 * PowerSeries.X ^ 5 -\n      90 * PowerSeries.X ^ 4 + 15 * PowerSeries.X ^ 3 +\n      3 * PowerSeries.X ^ 2 + 3 * PowerSeries.X - 1 : PowerSeries ℚ) *\n    PowerSeries.invOfUnit\n      ((3 * PowerSeries.X - 1) ^ 2 *\n        (9 * PowerSeries.X ^ 2 + 4 * PowerSeries.X + 1)) 1 ∧\n  PowerSeries.mk (fun n => tetrahelixScaled n (2 : Fin 3)) =\n    (18 * PowerSeries.X ^ 5 + 26 * PowerSeries.X ^ 4 -\n      24 * PowerSeries.X ^ 3 - 5 * PowerSeries.X ^ 2 + 1 : PowerSeries ℚ) *\n    PowerSeries.invOfUnit\n      (27 * PowerSeries.X ^ 3 + 3 * PowerSeries.X ^ 2 -\n        PowerSeries.X - 1) (-1)\n",
+    "state": "preparing",
+    "target_digest": "9e6a12a53f64d470ed474e8919a08d431f9d449a93aeb8dccfec55fa8c4614cd"
+  },
+  "target_id": "proposition"
+}
