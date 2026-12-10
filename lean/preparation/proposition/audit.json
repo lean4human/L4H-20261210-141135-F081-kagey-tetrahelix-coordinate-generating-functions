@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constant coefficient uses the vertex at index zero with scale one. Positive indices follow in their original order.",
+      "clause": "coordinate-series",
+      "conclusion": "The three equalities identify entire ordinary formal power series in PowerSeries ℚ and thus all their coefficients.",
+      "definitions": "The nth coefficient is the rational product tetrahelixScale n * tetrahelixVertex n i, with i in Fin 3.",
+      "dependencies": "LinearRecurrence.mkSol supplies the rational vertices. PowerSeries.mk constructs the series coefficient by coefficient.",
+      "hypotheses": "The ordered initial vertices and rational recurrence define a specific sequence for each of the three axes.",
+      "nonvacuity": "Each coefficient comes from a total recurrence solution and a total rational scaling function, so each series is defined.",
+      "quantifiers": "Each power series fixes one axis, while PowerSeries.mk supplies a coefficient for every natural index including zero.",
+      "scope_and_credit": "The three axes represent one ordered helix in the cross-referenced OEIS entries. Kagey proposed the rational expressions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first branch gives the all-minus-one row. The final seed branch gives a minus one only on axis z.",
+      "clause": "ordered-initial-vertices",
+      "conclusion": "The initial function supplied to mkSol reproduces the four seed triples coordinate by coordinate.",
+      "definitions": "The conditional branches give the rows (−1,−1,−1), (−1,1,1), (1,−1,1) and (1,1,−1) in order.",
+      "dependencies": "The initial values are read by LinearRecurrence.mkSol using the Fin 4 seed index and the fixed Fin 3 coordinate.",
+      "hypotheses": "OEIS A400216 EXAMPLE gives these four vertices in the order used by the recurrence. Its heading lists the vertex set.",
+      "nonvacuity": "The four explicit rational triples are available at every seed index and represent a regular tetrahedron.",
+      "quantifiers": "The domain Fin 4 covers the four seed positions and Fin 3 covers all three rational coordinates at each position.",
+      "scope_and_credit": "The vertex order is taken from Kagey’s EXAMPLE in A400216. The fixed target selects that single ordered seed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The update at n = 0 uses precisely v_0 through v_3 and produces the fifth vertex v_4.",
+      "clause": "face-reflection-recurrence",
+      "conclusion": "The update is twice the face centroid minus the old vertex, matching each coordinate of the rational recurrence.",
+      "definitions": "The weights are −1 for the oldest vertex and 2/3 for each of the three vertices forming the reflecting face.",
+      "dependencies": "The fixed upstream result at lines 98–114 verifies regularity, noncollinearity, perpendicularity and the midpoint condition.",
+      "hypotheses": "The source construction starts with the specified regular tetrahedron and propagates it by face reflection.",
+      "nonvacuity": "The ordered seed defines the recurrence at every index. Upstream result proves noncollinearity of each reflecting face.",
+      "quantifiers": "For every natural n, the update uses the entries at n through n+3 to define the entry at n+4.",
+      "scope_and_credit": "The archive gives the face-reflection construction. TrureTuring certifies the geometric interpretation of the fixed recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last unscaled coefficient occurs at n = 3. At n = 4 the exponent is one and scaling begins with factor three.",
+      "clause": "index-scaling",
+      "conclusion": "Multiplying the selected vertex coordinate by this factor gives the coefficient used in the corresponding formal series.",
+      "definitions": "The scale is one through index three and the rational power 3^(n−3) from index four onward.",
+      "dependencies": "The calculation uses natural comparison and exponentiation of a rational base, with the exponent n−3 evaluated on the tail.",
+      "hypotheses": "A400216 OFFSET starts the sequence at zero, and COMMENTS specifies scaling using that same index.",
+      "nonvacuity": "Both branches define positive rational factors and apply to actual indices, including n = 3 and n = 4.",
+      "quantifiers": "The two branches partition all natural indices at three and four, with one factor shared by the three axes.",
+      "scope_and_credit": "The scaling convention is stated in Kagey’s A400216 COMMENTS and is applied to the matching y and z coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the numerator is −1 and the denominator is 1, giving the scaled initial x-coordinate −1.",
+      "clause": "x-axis-identity",
+      "conclusion": "The x series equals the polynomial numerator multiplied by the inverse of (3t−1)^2(9t^2+4t+1).",
+      "definitions": "Axis x is Fin 3 value zero. The displayed degree-six numerator and factored denominator match lines 27–32 term for term.",
+      "dependencies": "The source fraction is in the original A400216 FORMULA. PowerSeries.invOfUnit uses constant unit 1 in the target.",
+      "hypotheses": "The x series uses the given ordered seed, reflection recurrence, and index scaling, with t a formal indeterminate.",
+      "nonvacuity": "The denominator’s constant coefficient is one, so the inverse represents an actual formal series over ℚ.",
+      "quantifiers": "The first equality fixes axis x and compares all natural-index coefficients of the two rational formal power series.",
+      "scope_and_credit": "Peter Kagey’s A400216 FORMULA marks the x generating function conjectured. TrureTuring result lines 115–121 prove the equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant ratio is −1 in both the formal fraction and the y-coordinate of the scaled initial vertex.",
+      "clause": "y-axis-identity",
+      "conclusion": "The y series equals the exact archived A400217 fraction with leading numerator terms −54t^6 + 84t^5 − 90t^4.",
+      "definitions": "Axis y is Fin 3 value one. Its numerator is paired with the same degree-four denominator used for x.",
+      "dependencies": "The fixed archive transcribes the y formula at line 23. A400216 CROSSREFS identifies A400217 as y, and the target uses constant unit 1.",
+      "hypotheses": "The y series uses the same ordered recurrence, form of rational series, and scaling convention as the x series.",
+      "nonvacuity": "The denominator has constant coefficient one, so its inverse is defined in the rational formal series ring.",
+      "quantifiers": "The middle equality fixes axis y and compares coefficients at every natural index of the series.",
+      "scope_and_credit": "The fixed archive attributes the A400217 conjecture to Kagey. TrureTuring result lines 122–128 provide the full y equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator constant is 1 and the denominator constant is −1, giving the initial z-coordinate −1.",
+      "clause": "z-axis-identity",
+      "conclusion": "The z-coordinate series equals the exact A400218 fraction recorded on line 24 of the fixed archive.",
+      "definitions": "Axis z is Fin 3 value two. The numerator is degree five and the denominator is 27t^3 + 3t^2 − t − 1.",
+      "dependencies": "A400216 CROSSREFS identifies A400218 as z. Target lines 43–45 supply constant unit −1 to PowerSeries.invOfUnit.",
+      "hypotheses": "The z series uses the same ordered recurrence and OEIS scaling, and all operations take place in rational formal power series.",
+      "nonvacuity": "The denominator’s constant coefficient −1 is a unit, so the quotient exists as a formal series.",
+      "quantifiers": "The final equality fixes axis z and compares coefficients at every natural index of the series.",
+      "scope_and_credit": "The fixed archive attributes the A400218 conjecture to Kagey. TrureTuring result lines 129–134 provide the full z equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is read at formal degree zero. Division introduces no restriction on numerical values of t.",
+      "clause": "denominator-units",
+      "conclusion": "Each displayed fraction denotes the numerator times the formal inverse of its denominator, with units 1, 1, and −1.",
+      "definitions": "For x and y the squared linear factor contributes one at zero. The quadratic factor contributes one and the z cubic contributes −1.",
+      "dependencies": "PowerSeries.invOfUnit represents each inverse using its constant unit, matching the denominators in the fixed declaration.",
+      "hypotheses": "All denominator constant terms lie in ℚ, where each of the specified nonzero rationals is a unit.",
+      "nonvacuity": "Each unit is exhibited by its actual nonzero constant coefficient, so the three formal denominators are invertible.",
+      "quantifiers": "The list of constant terms is ordered by the three equalities for x, y and z, respectively.",
+      "scope_and_credit": "The fixed archive records these units at lines 26–27 to interpret Kagey’s rational generating functions in ℚ[[t]].",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aa181c4563435af84dd3e000877ad90a99b443f5d29df16f67265610c18b2dc8",
+  "repository": "lean4human/L4H-20261210-141135-F081-kagey-tetrahelix-coordinate-generating-functions",
+  "reviewer_operation": "site-review-9HnNJ9sgpdbIZtvD-mYiN1JCP3iD6w8ZONknMpJf1SY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states exactly three whole-series identities for one ordered tetrahelix. Its series definition, ordered seed, face update, coordinate scale and three denominator constants each have a corresponding Lean clause. A400216 directly supplies the x formula, initial order, zero offset and scale. Its cross-references identify the y and z entries, for which the fixed archive transcribes the conjectured formulas at lines 23 and 24. The archive records the separate asymptotic orientation calculation, which identifies the order already specified by EXAMPLE. The fixed upstream result confirms the face reflection and all three equalities for that recurrence.",
+  "source_digest": "d148a40f1d24571c6cdb257162bac0602c0949952916efa3997ee3ec80ff1cb9",
+  "target_id": "proposition"
+}
